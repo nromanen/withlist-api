@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
 
-import os
+import importlib.util
 import sys
-import subprocess
+
 import uvicorn
 
 
 def check_dependencies():
-    try:
-        import fastapi
-        import redis
-        import sqlalchemy
-        print("✅ All dependencies installed")
-        return True
-    except ImportError as e:
-        print(f"❌ Dependencies not present: {e}")
+    required = ("fastapi", "redis", "sqlalchemy")
+    missing = [pkg for pkg in required if importlib.util.find_spec(pkg) is None]
+    if missing:
+        print(f"❌ Dependencies not present: {', '.join(missing)}")
         print("Please install dependencies: pip install -r requirements.txt")
         return False
+
+    print("✅ All dependencies installed")
+    return True
 
 
 def main():
